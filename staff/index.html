@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1a33">
+  <title>CiViO Staff Portal | ระบบจัดการเนื้อหา</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon-staff.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon-staff.png">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/admin.css?v=5">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/supabase-config.js"></script>
+  <script src="assets/js/supabase-client.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+  <script defer src="assets/js/admin.js?v=5"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 17v.1"/></symbol>
+    <symbol id="i-rows" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5 10v10h5v-6h4v6h5V10"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+    <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5Zm13 4h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4 10 14M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"/></symbol>
+    <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8L12 3.5Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 20h18.4L12 4ZM12 10v4.5M12 17.5v.1"/></symbol>
+  </defs>
+</svg>
+
+<div id="toastHost" class="toast-host" aria-live="polite"></div>
+
+<!-- ================= LOGIN ================= -->
+<section id="loginPanel" class="login">
+  <div class="login-art">
+    <a class="login-brand" href="index.html" aria-label="กลับหน้าเว็บไซต์"><img src="assets/images/civio-logo-light.png" alt="CiViO Thailand"></a>
+    <div class="login-art-copy">
+      <span class="eyebrow">STAFF PORTAL</span>
+      <h1>จัดการเนื้อหาเว็บไซต์<br><em>ง่าย ชัด และปลอดภัย</em></h1>
+      <p>เพิ่มกิจกรรม ข่าวสาร และบทความ พร้อมรูปภาพ แล้วดูตัวอย่างหน้าเว็บจริงก่อนกดบันทึก</p>
+      <ul class="login-points">
+        <li><svg class="ic"><use href="#i-check"/></svg>หน้าตาเหมือนกิจกรรมเดิมบนเว็บไซต์ทุกอย่าง</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>ดูตัวอย่างก่อนบันทึก ไม่ต้องเดา</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>ใช้งานได้ทั้งคอมพิวเตอร์และมือถือ</li>
+      </ul>
+    </div>
+    <small class="login-copy">© <span class="js-year"></span> CiViO Thailand</small>
+  </div>
+
+  <div class="login-side">
+    <form id="loginForm" class="login-card" novalidate>
+      <div class="login-lock"><svg class="ic"><use href="#i-gear"/></svg></div>
+      <h2>เข้าสู่ระบบเจ้าหน้าที่</h2>
+      <p class="login-sub">เฉพาะบัญชีที่ได้รับอนุญาตเท่านั้น (จำกัด 2 บัญชี)</p>
+
+      <div id="configNotice" class="banner banner-warn" hidden>
+        <svg class="ic"><use href="#i-alert"/></svg>
+        <div><b>ยังไม่ได้ตั้งค่า Supabase</b><span>แก้ไฟล์ <code>assets/js/supabase-config.js</code> ให้ครบก่อนใช้งาน</span></div>
+      </div>
+
+      <label class="field"><span>อีเมล</span>
+        <input type="email" id="loginEmail" autocomplete="username" inputmode="email" placeholder="name@company.com" required>
+      </label>
+      <label class="field"><span>รหัสผ่าน</span>
+        <div class="pw-wrap">
+          <input type="password" id="loginPassword" autocomplete="current-password" placeholder="กรอกรหัสผ่าน" required>
+          <button type="button" id="togglePw" class="pw-toggle" aria-label="แสดงหรือซ่อนรหัสผ่าน"><svg class="ic"><use href="#i-eye"/></svg></button>
+        </div>
+      </label>
+      <button class="btn btn-primary btn-block" id="loginBtn" type="submit">เข้าสู่ระบบ</button>
+      <div id="loginMessage" class="form-message" role="status" aria-live="polite"></div>
+      <a class="login-back" href="index.html">← กลับหน้าเว็บไซต์</a>
+    </form>
+  </div>
+</section>
+
+<!-- ================= APP ================= -->
+<div id="appPanel" class="app" hidden>
+  <aside class="sidebar" aria-label="เมนูหลัก">
+    <a class="side-brand" href="index.html" target="_blank" rel="noopener"><img src="assets/images/civio-logo-light.png" alt="CiViO Thailand"></a>
+    <span class="side-label">เนื้อหา</span>
+    <nav class="side-nav">
+      <button type="button" class="nav-item is-active" data-nav="all"><svg class="ic"><use href="#i-home"/></svg><span>ภาพรวมทั้งหมด</span><em id="navAll">0</em></button>
+      <button type="button" class="nav-item" data-nav="activity"><svg class="ic"><use href="#i-cal"/></svg><span>กิจกรรม</span><em id="navActivity">0</em></button>
+      <button type="button" class="nav-item" data-nav="news"><svg class="ic"><use href="#i-news"/></svg><span>ข่าวสาร</span><em id="navNews">0</em></button>
+      <button type="button" class="nav-item" data-nav="article"><svg class="ic"><use href="#i-doc"/></svg><span>บทความ</span><em id="navArticle">0</em></button>
+    </nav>
+    <span class="side-label side-label-2">ช่วยเหลือและลิงก์</span>
+    <button type="button" class="nav-item nav-link" id="helpBtn"><svg class="ic"><use href="#i-help"/></svg><span>วิธีใช้งาน</span></button>
+    <a class="nav-item nav-link" href="activities.html" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg><span>ดูหน้ากิจกรรมบนเว็บ</span></a>
+    <a class="nav-item nav-link" href="index.html" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg><span>ดูหน้าแรกเว็บไซต์</span></a>
+    <div class="side-user">
+      <span class="avatar" id="avatar">C</span>
+      <div class="side-user-copy"><b id="staffName">เจ้าหน้าที่</b><small id="staffIdentity"></small></div>
+      <button type="button" id="logoutBtn" class="icon-btn" title="ออกจากระบบ" aria-label="ออกจากระบบ"><svg class="ic"><use href="#i-out"/></svg></button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title"><span class="eyebrow">ระบบจัดการเนื้อหา</span><h1 id="viewTitle">เนื้อหาทั้งหมด</h1></div>
+      <label class="search" for="postSearch"><svg class="ic"><use href="#i-search"/></svg><input id="postSearch" type="search" placeholder="ค้นหาจากชื่อหรือคำอธิบาย…" autocomplete="off"></label>
+      <button id="newPostBtn" class="btn btn-primary" type="button"><svg class="ic"><use href="#i-plus"/></svg><span>เพิ่มเนื้อหาใหม่</span></button>
+    </header>
+
+    <main class="content">
+      <div id="lockWarning" class="banner banner-warn" hidden>
+        <svg class="ic"><use href="#i-alert"/></svg>
+        <div><b>ยังไม่ได้เปิดการจำกัดผู้ใช้ 2 คน</b><span>ให้รันไฟล์ <code>supabase-staff-lock-2-users.sql</code> ใน Supabase 1 ครั้ง ไม่เช่นนั้นผู้ที่มีบัญชีอื่นยังแก้ไขได้</span></div>
+      </div>
+
+      <section class="stats" aria-label="สรุปจำนวนเนื้อหา">
+        <button type="button" class="stat is-active" data-stat="all"><span class="stat-ic"><svg class="ic"><use href="#i-home"/></svg></span><div><small>ทั้งหมด</small><strong id="countAll">0</strong></div></button>
+        <button type="button" class="stat stat-act" data-stat="activity"><span class="stat-ic"><svg class="ic"><use href="#i-cal"/></svg></span><div><small>กิจกรรม</small><strong id="countActivity">0</strong></div></button>
+        <button type="button" class="stat stat-news" data-stat="news"><span class="stat-ic"><svg class="ic"><use href="#i-news"/></svg></span><div><small>ข่าวสาร</small><strong id="countNews">0</strong></div></button>
+        <button type="button" class="stat stat-art" data-stat="article"><span class="stat-ic"><svg class="ic"><use href="#i-doc"/></svg></span><div><small>บทความ</small><strong id="countArticle">0</strong></div></button>
+      </section>
+
+      <div class="toolbar">
+        <div class="chips" id="subChips" role="group" aria-label="กรองหมวดกิจกรรม"></div>
+        <div class="toolbar-right">
+          <span id="listCount" class="muted">0 รายการ</span>
+          <div class="seg" role="group" aria-label="รูปแบบการแสดงรายการ"><button type="button" data-view="grid"><svg class="ic"><use href="#i-img"/></svg>การ์ด</button><button type="button" data-view="rows"><svg class="ic"><use href="#i-rows"/></svg>รายการ</button></div>
+          <select id="listSort" aria-label="เรียงลำดับ">
+            <option value="new">ล่าสุดก่อน</option>
+            <option value="old">เก่าสุดก่อน</option>
+            <option value="title">ชื่อ ก–ฮ</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="postsList" class="grid" aria-live="polite"></div>
+    </main>
+  </div>
+</div>
+
+<!-- ================= EDITOR ================= -->
+<div class="editor" id="editorOverlay" hidden>
+  <button class="editor-backdrop" id="editorBackdrop" type="button" aria-label="ปิดหน้าต่างแก้ไข"></button>
+  <section class="editor-card" id="editorCard" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+    <header class="editor-head">
+      <div><span class="eyebrow" id="editorKicker">CONTENT EDITOR</span><h2 id="editorTitle">เพิ่มเนื้อหาใหม่</h2></div>
+      <span class="dirty-chip" id="dirtyChip" hidden>● ยังไม่ได้บันทึก</span>
+      <button id="cancelEditBtn" class="icon-btn" type="button" title="ปิด" aria-label="ปิด"><svg class="ic"><use href="#i-x"/></svg></button>
+    </header>
+
+    <nav class="steps" role="tablist" aria-label="ขั้นตอนการกรอก">
+      <button class="step is-active" type="button" role="tab" data-step="info"><i>1</i><span>ข้อมูลหลัก</span></button>
+      <button class="step" type="button" role="tab" data-step="body"><i>2</i><span>เนื้อหา</span></button>
+      <button class="step" type="button" role="tab" data-step="photos"><i>3</i><span>รูปภาพ</span><em id="galleryCount">0</em></button>
+      <button class="step" type="button" role="tab" data-step="preview"><i>4</i><span>ตัวอย่าง</span></button>
+    </nav>
+
+    <form id="postForm" novalidate>
+      <input type="hidden" id="postId">
+
+      <!-- 1 INFO -->
+      <section class="panel" data-panel="info">
+        <div class="form-grid">
+          <label class="field"><span>ประเภทเนื้อหา</span>
+            <select id="postCategory"><option value="activity">กิจกรรม</option><option value="news">ข่าวสาร</option><option value="article">บทความ</option></select>
+          </label>
+          <label class="field" id="subcategoryWrap"><span>หมวดกิจกรรม</span>
+            <select id="postSubcategory"><option value="">ทั่วไป</option><option value="award">รางวัล</option><option value="expo">งานแสดง</option><option value="course">คอร์สเรียนรู้และฝึกอบรมปลูกผัก</option><option value="school">โรงเรียน</option><option value="visit">เยี่ยมชม</option><option value="customer">ลูกค้า</option><option value="community">ชุมชน</option></select>
+          </label>
+        </div>
+        <label class="field"><span>หัวข้อ <b class="req">*</b></span>
+          <input type="text" id="postTitle" maxlength="250" placeholder="เช่น CiViO ร่วมงานแสดงนวัตกรรม…" autocomplete="off">
+          <small class="help" id="titleHelp">ชื่อที่จะแสดงบนการ์ดและหัวหน้าเนื้อหา</small>
+        </label>
+        <label class="field"><span>คำอธิบายสั้น (แสดงบนการ์ด)</span>
+          <textarea id="postSummary" rows="3" maxlength="500" placeholder="สรุป 1–2 ประโยค ให้อ่านแล้วเข้าใจทันที"></textarea>
+          <small class="help"><span id="summaryCount">0</span>/500 · การ์ดบนเว็บแสดงประมาณ 2 บรรทัด</small>
+        </label>
+        <label class="field field-narrow"><span>วันที่จัดกิจกรรม / วันที่เผยแพร่</span><input type="date" id="postDate"></label>
+      </section>
+
+      <!-- 2 BODY -->
+      <section class="panel" data-panel="body" hidden>
+        <div id="structuredBody">
+          <label class="field"><span>หัวข้อใหญ่ของเนื้อหา</span>
+            <input type="text" id="postHeading" maxlength="120" placeholder="เกี่ยวกับกิจกรรมนี้">
+          </label>
+          <label class="field"><span>เนื้อหา</span>
+            <textarea id="postBody" rows="11" placeholder="พิมพ์เนื้อหาที่นี่ เว้น 1 บรรทัดเพื่อขึ้นย่อหน้าใหม่&#10;&#10;ถ้าอยากได้หัวข้อย่อย ให้พิมพ์ ## นำหน้าบรรทัด เช่น ## ไฮไลต์ของงาน"></textarea>
+            <small class="help">เว้น 1 บรรทัด = ย่อหน้าใหม่ · พิมพ์ <b>##</b> นำหน้า = หัวข้อย่อย · ตัวอักษรและระยะห่างจะตรงกับกิจกรรมเดิมโดยอัตโนมัติ</small>
+          </label>
+          <div class="hl-box">
+            <div class="hl-head"><div><b>ประเด็นสำคัญ</b><small>กล่องสรุปสีเขียวท้ายเนื้อหา (ไม่ใส่ก็ได้)</small></div>
+              <button type="button" class="btn btn-soft btn-sm" id="addHighlight"><svg class="ic"><use href="#i-plus"/></svg>เพิ่มข้อ</button></div>
+            <div id="highlightList" class="hl-list"></div>
+          </div>
+        </div>
+        <div id="legacyBody" hidden>
+          <div class="banner banner-info"><svg class="ic"><use href="#i-alert"/></svg><div><b>เนื้อหานี้ใช้รูปแบบเดิมของเว็บไซต์</b><span>แก้ข้อความได้ตามปกติ ส่วนรูปและกล่องพิเศษที่อยู่ในเนื้อหาจะคงเดิม</span></div></div>
+          <div class="rt-toolbar" aria-label="จัดรูปแบบข้อความ">
+            <button type="button" data-cmd="formatBlock" data-value="H2">หัวข้อใหญ่</button><button type="button" data-cmd="formatBlock" data-value="P">ย่อหน้า</button><button type="button" data-cmd="bold"><b>B</b></button><button type="button" data-cmd="insertUnorderedList">• รายการ</button><button type="button" data-cmd="insertOrderedList">1. รายการ</button>
+          </div>
+          <div id="postContent" class="rich" contenteditable="true" spellcheck="true"></div>
+        </div>
+      </section>
+
+      <!-- 3 PHOTOS -->
+      <section class="panel" data-panel="photos" hidden>
+        <h3 class="sec-title">รูปหน้าปก</h3>
+        <div class="cover-box">
+          <div class="cover-preview" id="coverPreview"><div class="cover-empty"><svg class="ic"><use href="#i-img"/></svg><span>ยังไม่มีรูปหน้าปก</span></div></div>
+          <div class="cover-actions">
+            <p class="help">แนะนำภาพแนวนอน 4:3 หรือ 16:10 · JPG, PNG, WEBP · ระบบย่อรูปให้อัตโนมัติ</p>
+            <div class="row">
+              <label class="btn btn-soft" for="coverFile"><svg class="ic"><use href="#i-img"/></svg>เลือกรูปหน้าปก</label>
+              <input type="file" id="coverFile" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+              <button type="button" id="clearCoverBtn" class="btn btn-ghost" hidden>ล้างรูป</button>
+            </div>
+            <label class="field field-tight"><span>หรือวางลิงก์รูป (ไม่บังคับ)</span><input type="url" id="coverUrl" placeholder="https://…"></label>
+          </div>
+        </div>
+
+        <h3 class="sec-title">รูปประกอบเนื้อหา</h3>
+        <label class="drop" id="dropZone" for="contentImages">
+          <svg class="ic"><use href="#i-plus"/></svg>
+          <b>เลือกรูปประกอบ (ได้หลายรูป) หรือลากรูปมาวางที่นี่</b>
+          <small>รูปจะแสดงเป็นแกลเลอรีใต้เนื้อหา เหมือนกิจกรรมเดิมบนเว็บไซต์ · อัปโหลดตอนกด “บันทึก”</small>
+        </label>
+        <input type="file" id="contentImages" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden>
+        <div id="galleryGrid" class="gallery"></div>
+      </section>
+
+      <!-- 4 PREVIEW -->
+      <section class="panel" data-panel="preview" hidden>
+        <div class="preview-bar"><span><svg class="ic"><use href="#i-eye"/></svg> ตัวอย่างหน้าอ่านเนื้อหาบนเว็บไซต์ (ยังไม่ได้บันทึก)</span>
+          <div class="seg"><button type="button" class="is-active" data-device="desktop">คอมพิวเตอร์</button><button type="button" data-device="mobile">มือถือ</button></div></div>
+        <div class="preview-stage" id="previewStage"><iframe id="previewFrame" title="ตัวอย่างหน้าเว็บ" sandbox="allow-same-origin"></iframe></div>
+      </section>
+
+      <ul id="readyList" class="ready" aria-label="ความพร้อมก่อนบันทึก"></ul>
+      <div id="editorMessage" class="form-message" role="status" aria-live="polite"></div>
+      <footer class="editor-actions">
+        <button type="button" id="prevStepBtn" class="btn btn-ghost">← ย้อนกลับ</button>
+        <span class="spacer"></span>
+        <button type="button" id="nextStepBtn" class="btn btn-soft">ถัดไป →</button>
+        <button type="submit" id="savePostBtn" class="btn btn-primary"><svg class="ic"><use href="#i-check"/></svg><span>บันทึกเนื้อหา</span></button>
+      </footer>
+    </form>
+  </section>
+</div>
+
+<!-- HELP -->
+<div class="modal" id="helpModal" hidden>
+  <div class="modal-card help-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <h3 id="helpTitle">เพิ่มเนื้อหาใน 4 ขั้นตอน</h3>
+    <ol class="help-steps">
+      <li><b>ข้อมูลหลัก</b>กดปุ่ม “เพิ่มเนื้อหาใหม่” เลือกประเภท ใส่หัวข้อ คำอธิบายสั้น และวันที่</li>
+      <li><b>เนื้อหา</b>พิมพ์ข้อความ เว้น 1 บรรทัดเพื่อขึ้นย่อหน้าใหม่</li>
+      <li><b>รูปภาพ</b>เลือกรูปหน้าปก และรูปประกอบ</li>
+      <li><b>ตัวอย่าง</b>ตรวจหน้าตาบนคอมพิวเตอร์และมือถือ แล้วกดบันทึก</li>
+    </ol>
+    <p>แก้ไขของเดิม: กด “แก้ไข” ที่รายการนั้น · บันทึกด่วน: Ctrl + S</p>
+    <div class="modal-actions"><button type="button" class="btn btn-primary" id="helpClose">เข้าใจแล้ว</button></div>
+  </div>
+</div>
+
+<!-- CONFIRM -->
+<div class="modal" id="confirmModal" hidden>
+  <div class="modal-card" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <h3 id="confirmTitle">ยืนยัน</h3>
+    <p id="confirmText"></p>
+    <div class="modal-actions"><button type="button" class="btn btn-ghost" id="confirmNo">ยกเลิก</button><button type="button" class="btn btn-danger" id="confirmYes">ยืนยัน</button></div>
+  </div>
+</div>
+</body>
+</html>
