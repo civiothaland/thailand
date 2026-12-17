@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="แปลงผักกลางแจ้งยามเช้า มีป้ายเล็ก ๆ ปักไว้หน้าแถวต้นกล้าสำหรับแต่ละออเดอร์">
+<defs>
+<linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe6b0"/><stop offset=".6" stop-color="#fdf4d8"/><stop offset="1" stop-color="#eef3d6"/></linearGradient>
+<linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5632"/><stop offset="1" stop-color="#5a3d22"/></linearGradient>
+</defs>
+<rect width="1200" height="900" fill="url(#dawn)"/>
+<circle cx="880" cy="230" r="120" fill="#fff3bf" opacity=".9"/>
+<circle cx="880" cy="230" r="78" fill="#ffd966"/>
+<path d="M0 470c150-90 280-100 420-40s300 40 420-30 250-50 360 10v190H0z" fill="#b9d28a"/>
+<path d="M0 520c200-70 380-60 560-10s420 20 640-30v230H0z" fill="#8fb35a"/>
+<g fill="url(#soil)"><path d="M-40 900L330 560h540l370 340z"/></g>
+<g stroke="#4b3219" stroke-width="5" opacity=".45" stroke-linecap="round">
+<path d="M130 880L420 575M330 890L500 575M540 900V575M750 890L580 575M950 880L660 575"/>
+</g>
+<g fill="#4e8a2e">
+<g id="s1"><path d="M470 640c-30-5-50-30-45-55 28 4 48 25 45 55z"/><path d="M470 640c28-8 42-32 34-55-26 8-38 30-34 55z" fill="#6aa83a"/></g>
+<use href="#s1" x="150" y="40"/><use href="#s1" x="-170" y="60"/><use href="#s1" x="320" y="95"/><use href="#s1" x="-340" y="110"/>
+<use href="#s1" x="60" y="165"/><use href="#s1" x="-90" y="185"/><use href="#s1" x="230" y="205"/><use href="#s1" x="-250" y="215"/>
+<use href="#s1" x="410" y="250"/><use href="#s1" x="-430" y="260"/><use href="#s1" x="10" y="270"/>
+</g>
+<g>
+<g transform="translate(230 700)"><rect x="-4" y="0" width="8" height="90" rx="3" fill="#a97c46"/><rect x="-58" y="-62" width="116" height="70" rx="12" fill="#fffefa" stroke="#163b2d" stroke-width="5" transform="rotate(-4)"/><path d="M-30 -36h60M-30 -18h40" stroke="#163b2d" stroke-width="6" stroke-linecap="round" opacity=".55" transform="rotate(-4)"/></g>
+<g transform="translate(600 650)"><rect x="-4" y="0" width="8" height="80" rx="3" fill="#a97c46"/><rect x="-58" y="-62" width="116" height="70" rx="12" fill="#fffefa" stroke="#163b2d" stroke-width="5" transform="rotate(3)"/><path d="M-30 -36h60M-30 -18h40" stroke="#163b2d" stroke-width="6" stroke-linecap="round" opacity=".55" transform="rotate(3)"/></g>
+<g transform="translate(960 735)"><rect x="-4" y="0" width="8" height="100" rx="3" fill="#a97c46"/><rect x="-58" y="-62" width="116" height="70" rx="12" fill="#fffefa" stroke="#163b2d" stroke-width="5" transform="rotate(-2)"/><path d="M-30 -36h60M-30 -18h40" stroke="#163b2d" stroke-width="6" stroke-linecap="round" opacity=".55" transform="rotate(-2)"/><path d="M0 -4c-14-12-20-22-10-30 6-4 10 0 10 4 0-4 4-8 10-4 10 8 4 18-10 30z" transform="translate(0 -66) scale(.5)" fill="#c0503a"/></g>
+</g>
+</svg>

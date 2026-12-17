@@ -1,0 +1,20 @@
+/* Discreet staff entry at the bottom of the public website footer. */
+.staff-access{width:min(1200px,calc(100% - 40px));margin:0 auto;padding:18px 0 22px;display:flex;border-top:1px solid rgba(255,255,255,.12)}
+.staff-access-link{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 18px 8px 10px;border:1px solid rgba(216,236,122,.35);border-radius:999px;background:rgba(255,255,255,.06);color:#f4f8ee;font:700 14px/1.2 'Sarabun',sans-serif;text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
+.staff-access-gear{width:28px;height:28px;padding:5px;border-radius:50%;background:#d9ec7a;fill:none;stroke:#163b2d;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s}
+.staff-access-link b{font-weight:700;color:#d9ec7a}
+.staff-access-link:hover,.staff-access-link:focus-visible{background:rgba(255,255,255,.12);border-color:#d9ec7a;transform:translateY(-1px)}
+.staff-access-link:focus-visible{outline:3px solid #d9ec7a;outline-offset:3px}
+.staff-access-link:hover .staff-access-gear{transform:rotate(90deg)}
+@media(max-width:640px){.staff-access{justify-content:center;padding-bottom:96px}}
+@media(prefers-reduced-motion:reduce){.staff-access-link,.staff-access-gear{transition:none}}
+
+/* Images inserted by the staff content editor. */
+.post-content figure{margin:24px 0;text-align:center}.post-content figure img{display:block;width:100%;max-width:100%;height:auto;max-height:760px;object-fit:contain;border-radius:16px}.post-content figcaption{margin-top:8px;color:#748176;font-size:13px;text-align:center}
+
+/* Gallery block written separately in the staff editor, rendered after body copy. */
+.post-content .civio-content-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:30px 0}
+.post-content .civio-content-gallery figure{min-width:0;margin:0;padding:10px;border:1px solid #e7eee3;border-radius:15px;background:#fbfcfa}
+.post-content .civio-content-gallery img{display:block;width:100%;height:auto;max-height:420px;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.post-content .civio-content-gallery figcaption{margin-top:8px;color:#748176;text-align:center;font-size:12px;line-height:1.55}
+@media(max-width:640px){.post-content .civio-content-gallery{grid-template-columns:1fr;gap:14px;margin:22px 0}.post-content .civio-content-gallery img{max-height:360px}}

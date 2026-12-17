@@ -1,0 +1,9 @@
+/* ปุ่มลอยติดต่อ LINE Chatbot */
+.line-float-btn{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;align-items:center;gap:10px;background-color:#06C755;color:#fff;font-family:inherit;font-size:15px;font-weight:600;text-decoration:none;padding:12px 20px;border-radius:50px;box-shadow:0 4px 14px rgba(6,199,85,.4);transition:transform .2s ease,box-shadow .2s ease}
+.line-float-btn:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(6,199,85,.55);color:#fff}
+.line-float-btn svg{width:24px;height:24px;fill:currentColor;flex:none}
+/* ย้ายปุ่มเลื่อนขึ้นบนให้อยู่เหนือปุ่ม LINE ไม่ให้ซ้อนกัน */
+.fx-top{bottom:92px!important}
+/* มือถือมีแถบติดต่อด่วนด้านล่าง (มีปุ่ม LINE อยู่แล้ว) จึงซ่อนปุ่มลอยนี้ */
+@media (max-width:760px){.line-float-btn{display:none}.fx-top{bottom:88px!important}}
+@media (prefers-reduced-motion:reduce){.line-float-btn{transition:none}}

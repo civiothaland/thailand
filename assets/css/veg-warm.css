@@ -1,0 +1,24 @@
+/* หน้าผักออร์แกนิก: ส่วนเรื่องเล่า ใช้สีเดิมของเว็บ */
+@media(min-width:761px){.veg-warm .detail-stat-section{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.veg-warm .detail-stat-section .detail-stat-card:last-child:nth-child(odd){grid-column:1/-1}}
+.veg-warm .detail-steps-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.vs-sec{scroll-margin-top:100px}
+.vs-chapter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(22px,4vw,56px);margin-top:28px;padding:clamp(16px,2vw,24px);border-radius:32px;background:#fffefa;border:1px solid #e3e9d8;box-shadow:0 18px 44px rgba(22,59,45,.08)}
+.vs-chapter:nth-of-type(even) figure{order:2}
+.vs-chapter figure{margin:0}
+.vs-chapter img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:22px}
+.vs-text{padding:4px clamp(0px,1.5vw,20px)}
+.vs-no{display:inline-grid;place-items:center;width:44px;height:44px;margin-right:12px;border-radius:50%;background:#163b2d;color:#d9ef79;font:800 18px var(--latin);vertical-align:middle}
+.vs-text small{font:700 15px var(--thai);color:#4e7a2e;vertical-align:middle}
+.vs-text h3{margin:16px 0 12px;font:800 clamp(22px,2.4vw,30px)/1.45 var(--thai);color:#163b2d}
+.vs-text p{margin:0 0 10px;font:400 17px/1.9 var(--thai);color:#4a5f50}
+.vs-note{margin:18px 4px 0;font:400 14px/1.7 var(--thai);color:#6b7f70}
+@media(max-width:1000px){.veg-warm .detail-steps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  .vs-chapter{grid-template-columns:minmax(0,1fr);border-radius:24px}
+  .vs-chapter:nth-of-type(even) figure{order:0}
+  .vs-text{padding:0 4px 6px}
+}
+@media(max-width:560px){.veg-warm .detail-steps-grid{grid-template-columns:minmax(0,1fr)}}
+/* รูปเครื่องจริง: ไม่ซูมเพื่อให้เห็นเครื่องครบทั้งตัว */
+.veg-warm .vs-chapter img.vs-machine{object-position:50% 50%;transform:none!important;animation:none!important;scale:1!important;translate:none!important}

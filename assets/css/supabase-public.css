@@ -1,0 +1,13 @@
+
+.civio-data-status{margin:0 auto 14px;max-width:var(--page-width,1200px);padding:8px 14px;color:#62705d;font-size:.88rem}
+.civio-data-status.is-error{color:#8b4c31}
+.civio-dynamic-empty{padding:30px;text-align:center;color:#64705e}
+.post-loading{padding:48px 16px;text-align:center;color:#5d6d58}
+.post-error{padding:48px 16px;text-align:center;color:#8b4c31}
+.post-cover img{width:100%;height:auto;max-height:640px;object-fit:cover;border-radius:22px;display:block}
+.post-content{line-height:1.85;overflow-wrap:anywhere}
+.post-content img{max-width:100%;height:auto;border-radius:14px}
+.post-content a{color:#397447;text-decoration:underline;text-underline-offset:3px}
+.post-content h2,.post-content h3{line-height:1.35;margin:1.5em 0 .6em}
+.post-content p{margin:.7em 0}
+.post-content ul,.post-content ol{padding-left:1.4em}
